@@ -72,4 +72,4 @@ which ROMs and which drive or device you used.
 
 ## License
 
-To be decided.
+MIT. See [LICENSE](LICENSE).
