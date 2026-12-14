@@ -1,0 +1,104 @@
+; jiffydos.pio - JiffyDOS device-side byte transfers for the RP2040 / RP2350 PIO.
+;
+; Companion to docs/jiffydos-protocol.md (§10.3). Original code, written for
+; this specification. Assembled with pioasm; timing checked with
+; tools/pio_timing_check.py. NOT YET TESTED ON HARDWARE.
+;
+; How the pins are used (all three programs):
+;   - CLK and DATA must be two ADJACENT GPIOs: CLK = base, DATA = base + 1.
+;   - Open-collector emulation: the pins' output VALUE is fixed at 0 and the
+;     program only changes their DIRECTION. pindir 1 = drive low = PULL the
+;     line; pindir 0 = high impedance = RELEASE it. Never drive a bus line high.
+;   - OUT, SET and IN base all point at CLK, so "pin 0" = CLK, "pin 1" = DATA.
+;   - The state machine clock is 2 MHz: 1 instruction cycle = 0.5 us.
+;     Every "c=" comment below is the cycle on which that instruction runs,
+;     counted from the cycle on which the GO edge was seen (c=0).
+;   - ATN is not watched here. The CPU watches ATN (GPIO interrupt) and, on
+;     ATN, stops and restarts the state machine (see jiffydos_pio.c).
+;
+; Electrical note: this assumes direct wiring for bench tests (Pico 2 /
+; RP2350, whose GPIOs tolerate 5 V while powered), or buffers that keep the
+; open-collector sense. With inverting 7406-style buffers, see §10.3.4.
+
+
+; ---------------------------------------------------------------------------
+; Device -> host byte (§6). The CPU pushes one 32-bit word per byte:
+;   bits 1:0   pair 1 pindirs (bit 0 = CLK, bit 1 = DATA; 1 = pull)
+;   bits 3:2   pair 2       bits 5:4  pair 3       bits 7:6  pair 4
+;   bits 9:8   status       (01 = more: CLK low; 10 = EOI: DATA low; 00 = error)
+;   bit  10    1 = EOI path (hold status, then switch to post state)
+;   bits 12:11 post-EOI state (01 = CLK pulled, DATA released)
+; On completion the program pushes one word (0) to the RX FIFO.
+; Precondition: the device is pulling CLK (talker idle).
+; ---------------------------------------------------------------------------
+.program jiffydos_talk_byte
+.wrap_target
+    pull block                  ; wait for the CPU to hand over a byte
+    set pindirs, 0              ; release CLK (and DATA): "ready to send"
+    wait 1 pin 1                ; c=0   GO: host releases DATA
+    nop [12]                    ; c=1
+    out pindirs, 2 [26]         ; c=14  pair 1 at  7.0 us
+    out pindirs, 2 [20]         ; c=41  pair 2 at 20.5 us
+    out pindirs, 2 [20]         ; c=62  pair 3 at 31.0 us
+    out pindirs, 2 [21]         ; c=83  pair 4 at 41.5 us
+    out pindirs, 2              ; c=105 status at 52.5 us
+    out x, 1                    ; c=106 EOI flag
+    jmp !x wait_for_ack [8]     ; c=107 (delay runs on both paths: next is c=116)
+    nop [31]                    ; c=116 EOI path only: keep holding the status
+    nop [11]                    ; c=148
+    out pindirs, 2              ; c=160 post-EOI state at 80.0 us
+wait_for_ack:
+    wait 0 pin 1                ; c>=116 (58 us) host pulls DATA = acknowledge
+    push block                  ; tell the CPU this byte is done
+.wrap
+
+
+; ---------------------------------------------------------------------------
+; Host -> device byte (§7). The CPU pushes any word to say "ready for a byte".
+; The program pushes the 10 sampled bits, oldest first in the high bits:
+;   bits 9:8 pair 1, 7:6 pair 2, 5:4 pair 3, 3:2 pair 4, 1:0 status
+;   in each pair: bit 0 = CLK level, bit 1 = DATA level (1 = high = released)
+; Decode: pulled (0) means 1. Pairs carry (b4,b5) (b6,b7) (b3,b1) (b2,b0) as
+; (CLK,DATA). Status: CLK high = EOI.
+; Precondition: the device is pulling DATA (listener busy). On completion it
+; is pulling DATA again.
+; ---------------------------------------------------------------------------
+.program jiffydos_listen_byte
+.wrap_target
+    pull block                  ; CPU: "I can take a byte now"
+    set pindirs, 0              ; release DATA: "ready to receive"
+    wait 1 pin 0 [31]           ; c=0   GO: host releases CLK
+    nop [1]                     ; c=32
+    in pins, 2 [23]             ; c=34  sample pair 1 at 17.0 us
+    in pins, 2 [22]             ; c=58  sample pair 2 at 29.0 us
+    in pins, 2 [24]             ; c=81  sample pair 3 at 40.5 us
+    in pins, 2 [27]             ; c=106 sample pair 4 at 53.0 us
+    in pins, 2 [5]              ; c=134 sample status at 67.0 us
+    set pindirs, 2              ; c=140 pull DATA = acknowledge, at 70.0 us
+    push block                  ; hand the 10 bits to the CPU
+.wrap
+
+
+; ---------------------------------------------------------------------------
+; LOAD block-mode byte (§8.3). The CPU pushes one word per byte:
+;   bits 1:0, 3:2, 5:4, 7:6  pairs 1..4 pindirs (as in jiffydos_talk_byte)
+;   bits 9:8  state after the byte: 00 = released (another byte follows)
+;             01 = CLK pulled (block end - CPU then runs the block handshake)
+; Before the first byte of a block the CPU has done "block ready" (DATA
+; pulled, CLK released, held >= 80 us); the first instruction below then
+; releases DATA, which is the "first byte ready" signal.
+; ---------------------------------------------------------------------------
+.program jiffydos_load_byte
+.wrap_target
+    pull block                  ; next byte from the CPU
+    set pindirs, 0              ; release both lines: "ready for this byte"
+    wait 1 pin 1                ; make sure DATA has really risen (own echo)
+    wait 0 pin 1                ; c=0   GO: host PULLS DATA
+    nop [12]                    ; c=1   (host checks CLK at ~4 us: still high)
+    out pindirs, 2 [26]         ; c=14  pair 1 at  7.0 us
+    out pindirs, 2 [20]         ; c=41  pair 2 at 20.5 us
+    out pindirs, 2 [20]         ; c=62  pair 3 at 31.0 us
+    out pindirs, 2 [31]         ; c=83  pair 4 at 41.5 us
+    nop [4]                     ; c=115
+    out pindirs, 2              ; c=120 state after the byte, at 60.0 us
+.wrap

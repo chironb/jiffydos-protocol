@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20.0" y="28.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222" font-family="Helvetica, Arial, sans-serif">JiffyDOS byte, device → host (host is listening).  Time in µs from GO (host releases DATA).  To scale.</text>
+<text x="20.0" y="112.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222" font-family="Helvetica, Arial, sans-serif">CLK</text>
+<text x="20.0" y="192.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222" font-family="Helvetica, Arial, sans-serif">DATA</text>
+<line x1="150.0" y1="124.0" x2="186.2" y2="124.0" stroke="#c2571a" stroke-width="2"/>
+<line x1="186.2" y1="124.0" x2="186.2" y2="90.0" stroke="#c2571a" stroke-width="2"/>
+<line x1="186.2" y1="90.0" x2="321.7" y2="90.0" stroke="#c2571a" stroke-width="2"/>
+<text x="188.2" y="82.0" font-size="10" text-anchor="start" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">device releases CLK = ready</text>
+<line x1="150.0" y1="204.0" x2="258.5" y2="204.0" stroke="#1f6fb2" stroke-width="2"/>
+<line x1="258.5" y1="204.0" x2="258.5" y2="170.0" stroke="#1f6fb2" stroke-width="2"/>
+<line x1="258.5" y1="170.0" x2="321.7" y2="170.0" stroke="#c2571a" stroke-width="2"/>
+<text x="261.5" y="162.0" font-size="10" text-anchor="start" font-weight="normal" fill="#1f6fb2" font-family="Helvetica, Arial, sans-serif">GO: host releases DATA</text>
+<line x1="399.9" y1="86.0" x2="399.9" y2="250.0" stroke="#0a7d3b" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="399.9" y="262.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#0a7d3b" font-family="Helvetica, Arial, sans-serif">15.6</text>
+<line x1="405.2" y1="86.0" x2="405.2" y2="264.0" stroke="#7a1fa2" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="405.2" y="276.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#7a1fa2" font-family="Helvetica, Arial, sans-serif">16.2</text>
+<line x1="488.2" y1="86.0" x2="488.2" y2="250.0" stroke="#0a7d3b" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="488.2" y="262.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#0a7d3b" font-family="Helvetica, Arial, sans-serif">25.4</text>
+<line x1="497.0" y1="86.0" x2="497.0" y2="264.0" stroke="#7a1fa2" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="497.0" y="276.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#7a1fa2" font-family="Helvetica, Arial, sans-serif">26.4</text>
+<line x1="585.5" y1="86.0" x2="585.5" y2="250.0" stroke="#0a7d3b" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="585.5" y="262.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#0a7d3b" font-family="Helvetica, Arial, sans-serif">36.2</text>
+<line x1="597.9" y1="86.0" x2="597.9" y2="264.0" stroke="#7a1fa2" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="597.9" y="276.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#7a1fa2" font-family="Helvetica, Arial, sans-serif">37.6</text>
+<line x1="682.7" y1="86.0" x2="682.7" y2="250.0" stroke="#0a7d3b" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="682.7" y="262.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#0a7d3b" font-family="Helvetica, Arial, sans-serif">46.9</text>
+<line x1="698.8" y1="86.0" x2="698.8" y2="264.0" stroke="#7a1fa2" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="698.8" y="276.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#7a1fa2" font-family="Helvetica, Arial, sans-serif">48.7</text>
+<line x1="779.9" y1="86.0" x2="779.9" y2="250.0" stroke="#0a7d3b" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="779.9" y="262.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#0a7d3b" font-family="Helvetica, Arial, sans-serif">57.7</text>
+<line x1="799.7" y1="86.0" x2="799.7" y2="264.0" stroke="#7a1fa2" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="799.7" y="276.0" font-size="9" text-anchor="middle" font-weight="normal" fill="#7a1fa2" font-family="Helvetica, Arial, sans-serif">59.9</text>
+<polyline points="321.7,107.0 325.7,90.0 439.8,90.0 443.8,107.0 439.8,124.0 325.7,124.0 321.7,107.0" fill="#c2571a22" stroke="#c2571a" stroke-width="1.5"/>
+<rect x="372.7" y="99.0" width="20.0" height="16.0" fill="white" stroke="none" fill-opacity="0.9"/>
+<text x="382.7" y="111.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">b0</text>
+<polyline points="321.7,187.0 325.7,170.0 439.8,170.0 443.8,187.0 439.8,204.0 325.7,204.0 321.7,187.0" fill="#c2571a22" stroke="#c2571a" stroke-width="1.5"/>
+<rect x="372.7" y="179.0" width="20.0" height="16.0" fill="white" stroke="none" fill-opacity="0.9"/>
+<text x="382.7" y="191.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">b1</text>
+<polyline points="443.8,107.0 447.8,90.0 534.7,90.0 538.7,107.0 534.7,124.0 447.8,124.0 443.8,107.0" fill="#c2571a22" stroke="#c2571a" stroke-width="1.5"/>
+<rect x="481.2" y="99.0" width="20.0" height="16.0" fill="white" stroke="none" fill-opacity="0.9"/>
+<text x="491.2" y="111.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">b2</text>
+<polyline points="443.8,187.0 447.8,170.0 534.7,170.0 538.7,187.0 534.7,204.0 447.8,204.0 443.8,187.0" fill="#c2571a22" stroke="#c2571a" stroke-width="1.5"/>
+<rect x="481.2" y="179.0" width="20.0" height="16.0" fill="white" stroke="none" fill-opacity="0.9"/>
+<text x="491.2" y="191.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">b3</text>
+<polyline points="538.7,107.0 542.7,90.0 629.6,90.0 633.6,107.0 629.6,124.0 542.7,124.0 538.7,107.0" fill="#c2571a22" stroke="#c2571a" stroke-width="1.5"/>
+<rect x="576.1" y="99.0" width="20.0" height="16.0" fill="white" stroke="none" fill-opacity="0.9"/>
+<text x="586.1" y="111.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">b4</text>
+<polyline points="538.7,187.0 542.7,170.0 629.6,170.0 633.6,187.0 629.6,204.0 542.7,204.0 538.7,187.0" fill="#c2571a22" stroke="#c2571a" stroke-width="1.5"/>
+<rect x="576.1" y="179.0" width="20.0" height="16.0" fill="white" stroke="none" fill-opacity="0.9"/>
+<text x="586.1" y="191.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">b5</text>
+<polyline points="633.6,107.0 637.6,90.0 729.0,90.0 733.0,107.0 729.0,124.0 637.6,124.0 633.6,107.0" fill="#c2571a22" stroke="#c2571a" stroke-width="1.5"/>
+<rect x="673.3" y="99.0" width="20.0" height="16.0" fill="white" stroke="none" fill-opacity="0.9"/>
+<text x="683.3" y="111.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">b6</text>
+<polyline points="633.6,187.0 637.6,170.0 729.0,170.0 733.0,187.0 729.0,204.0 637.6,204.0 633.6,187.0" fill="#c2571a22" stroke="#c2571a" stroke-width="1.5"/>
+<rect x="673.3" y="179.0" width="20.0" height="16.0" fill="white" stroke="none" fill-opacity="0.9"/>
+<text x="683.3" y="191.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">b7</text>
+<polyline points="733.0,107.0 737.0,90.0 1086.0,90.0 1090.0,107.0 1086.0,124.0 737.0,124.0 733.0,107.0" fill="#c2571a22" stroke="#c2571a" stroke-width="1.5"/>
+<rect x="887.5" y="99.0" width="48.0" height="16.0" fill="white" stroke="none" fill-opacity="0.9"/>
+<text x="911.5" y="111.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">status</text>
+<polyline points="733.0,187.0 737.0,170.0 811.2,170.0 815.2,187.0 811.2,204.0 737.0,204.0 733.0,187.0" fill="#c2571a22" stroke="#c2571a" stroke-width="1.5"/>
+<rect x="750.1" y="179.0" width="48.0" height="16.0" fill="white" stroke="none" fill-opacity="0.9"/>
+<text x="774.1" y="191.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">status</text>
+<text x="1088.0" y="250.0" font-size="10" text-anchor="end" font-weight="normal" fill="#1f6fb2" font-family="Helvetica, Arial, sans-serif">after status: host pulls DATA (ack) at 63 cycles</text>
+<text x="20.0" y="262.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">host samples</text>
+<text x="20.0" y="276.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">NTSC / PAL</text>
+<line x1="321.7" y1="294.0" x2="321.7" y2="306.0" stroke="#c2571a" stroke-width="2"/>
+<text x="321.7" y="320.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">7.0</text>
+<line x1="443.8" y1="294.0" x2="443.8" y2="306.0" stroke="#c2571a" stroke-width="2"/>
+<text x="443.8" y="320.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">20.5</text>
+<line x1="538.7" y1="294.0" x2="538.7" y2="306.0" stroke="#c2571a" stroke-width="2"/>
+<text x="538.7" y="320.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">31.0</text>
+<line x1="633.6" y1="294.0" x2="633.6" y2="306.0" stroke="#c2571a" stroke-width="2"/>
+<text x="633.6" y="320.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">41.5</text>
+<line x1="733.0" y1="294.0" x2="733.0" y2="306.0" stroke="#c2571a" stroke-width="2"/>
+<text x="733.0" y="320.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#c2571a" font-family="Helvetica, Arial, sans-serif">52.5</text>
+<text x="20.0" y="304.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">device changes</text>
+<text x="20.0" y="318.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">(recommended)</text>
+<rect x="312.7" y="338.0" width="63.3" height="14.0" fill="#999999" stroke="none" fill-opacity="0.35"/>
+<rect x="403.1" y="338.0" width="63.3" height="14.0" fill="#999999" stroke="none" fill-opacity="0.35"/>
+<rect x="502.5" y="338.0" width="63.3" height="14.0" fill="#999999" stroke="none" fill-opacity="0.35"/>
+<rect x="592.9" y="338.0" width="63.3" height="14.0" fill="#999999" stroke="none" fill-opacity="0.35"/>
+<rect x="692.3" y="338.0" width="63.3" height="14.0" fill="#999999" stroke="none" fill-opacity="0.35"/>
+<text x="20.0" y="349.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">real 1541 changes</text>
+<text x="20.0" y="363.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">(somewhere in grey)</text>
+<line x1="150.0" y1="395.0" x2="1090.0" y2="395.0" stroke="#222" stroke-width="1.5"/>
+<line x1="168.1" y1="391.0" x2="168.1" y2="399.0" stroke="#222" stroke-width="1.5"/>
+<text x="168.1" y="413.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">-10</text>
+<line x1="258.5" y1="391.0" x2="258.5" y2="399.0" stroke="#222" stroke-width="1.5"/>
+<text x="258.5" y="413.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">0</text>
+<line x1="348.8" y1="391.0" x2="348.8" y2="399.0" stroke="#222" stroke-width="1.5"/>
+<text x="348.8" y="413.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">10</text>
+<line x1="439.2" y1="391.0" x2="439.2" y2="399.0" stroke="#222" stroke-width="1.5"/>
+<text x="439.2" y="413.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">20</text>
+<line x1="529.6" y1="391.0" x2="529.6" y2="399.0" stroke="#222" stroke-width="1.5"/>
+<text x="529.6" y="413.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">30</text>
+<line x1="620.0" y1="391.0" x2="620.0" y2="399.0" stroke="#222" stroke-width="1.5"/>
+<text x="620.0" y="413.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">40</text>
+<line x1="710.4" y1="391.0" x2="710.4" y2="399.0" stroke="#222" stroke-width="1.5"/>
+<text x="710.4" y="413.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">50</text>
+<line x1="800.8" y1="391.0" x2="800.8" y2="399.0" stroke="#222" stroke-width="1.5"/>
+<text x="800.8" y="413.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">60</text>
+<line x1="891.2" y1="391.0" x2="891.2" y2="399.0" stroke="#222" stroke-width="1.5"/>
+<text x="891.2" y="413.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">70</text>
+<line x1="981.5" y1="391.0" x2="981.5" y2="399.0" stroke="#222" stroke-width="1.5"/>
+<text x="981.5" y="413.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">80</text>
+<line x1="1071.9" y1="391.0" x2="1071.9" y2="399.0" stroke="#222" stroke-width="1.5"/>
+<text x="1071.9" y="413.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">90</text>
+<text x="1090.0" y="425.0" font-size="10" text-anchor="end" font-weight="normal" fill="#222" font-family="Helvetica, Arial, sans-serif">µs</text>
+<text x="20.0" y="420.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555" font-family="Helvetica, Arial, sans-serif">Line colour = who drives it: blue host, orange device.  Hexagon = level depends on the data bit.  Released (high) = 1 in this direction.</text>
+</svg>
