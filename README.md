@@ -68,6 +68,8 @@ with Claude (Anthropic).
 
 Corrections and logic-analyzer captures from real hardware are very welcome.
 
+## Machine Tools Disclosure
+
 <table>
 <tr>
 <td width="240" valign="top"><a href="https://github.com/chironb/Machine-Generated-Disclosure-Logos"><img src="https://raw.githubusercontent.com/chironb/Machine-Generated-Disclosure-Logos/main/Machine_Logos_Level4_Machine_Assembled_150DPI.png" width="220" alt="HUMAN CRAFTED logo"></a></td>
