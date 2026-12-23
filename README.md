@@ -67,6 +67,27 @@ with Claude (Anthropic).
 ## Contributing
 
 Corrections and logic-analyzer captures from real hardware are very welcome.
+
+<table>
+<tr>
+<td width="240" valign="top"><a href="https://github.com/chironb/Machine-Generated-Disclosure-Logos"><img src="https://raw.githubusercontent.com/chironb/Machine-Generated-Disclosure-Logos/main/Machine_Logos_Level4_Machine_Assembled_150DPI.png" width="220" alt="HUMAN CRAFTED logo"></a></td>
+<td valign="top">
+
+**MACHINE ASSEMBLED**
+
+Created with skilled human oversight and machine tools in which the majority of the final work is generated.
+
+This project is based on a lot of test programs and research I've been doing on the next version of [ChiCLI](https://github.com/chironb/ChiCLI) as well as [Disk Blaster](https://github.com/chironb/ChironsDiskBlaster) as well as the building of a prototype of an IEC to IEEE-488 adapter by Jochen Adler, and all the research and development I did with Disk Blaster using OpenCBM, as well as the AI driven project [ZoomBlaster](https://github.com/chironb/ZoomBlaster) for the purposes of future development. 
+
+I have also have repos of documentation that will hopefully be helpful to the OpenCBM team, or anyone else doing work with Commodore drives, in any future development: This reference --> [Commodore Drive Reference](https://github.com/chironb/commodore-drive-reference) and a [JiffyDOS Protocol Reference](https://github.com/chironb/commodore-drive-reference) such that many of the hard-earned lessons I've uncovered in ChiCLI, DiskBlaster, and in this project, can benefit future projects in the Commodore community! 
+
+Additionally there is a [CC65 Guide](https://github.com/chironb/cc65-guide) that is based on previous work and a test suite to help 6502-based vintage computing developers in their future work. The guide is intended for both a human programmer as well as an input to an AI development tool. I hope this is helpful as well!
+
+*[What does this logo mean?](https://github.com/chironb/Machine-Generated-Disclosure-Logos)*
+
+</td>
+</tr>
+</table>
 Please open an issue or pull request, and say which machine (PAL or NTSC),
 which ROMs and which drive or device you used.
 
